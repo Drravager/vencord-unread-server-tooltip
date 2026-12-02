@@ -1,20 +1,51 @@
 # UnreadServerTooltip
 
-A Vencord plugin that restores Discord's classic guild hover tooltip behavior by showing a compact list of unmuted unread text channels (and mention badges) below the server name when hovering over a server icon.
+A [Vencord](https://vencord.dev/) userplugin that displays unread channels directly inside a server's hover tooltip, so you can see where new messages are without clicking into the server.
 
-> **Note:** This plugin was written with AI assistance.
+## Before & After
+
+| Before | After |
+| :---: | :---: |
+| ![Before](./assets/before.png) | ![After](./assets/after.png) |
 
 ## Features
 
-- Displays a **New messages in** section inside the server hover tooltip.
-- Filters for guild text, announcement, and forum channels that are unread and unmuted (respecting both channel and parent category mute settings).
-- Always surfaces channels with mentions—even if muted—alongside a red mention count badge.
-- Sorts mentioned channels first, followed by the most recently active unread channels.
-- Caps the list at 5 channels and shows a `+X more` summary for additional unread channels.
+- Shows channels with unread messages when hovering over a server icon
+- Summarizes additional unread channels (e.g. `+6 more`) so the tooltip stays compact
+- Matches Discord's native tooltip styling
 
-## Installation
+## Installation (Vencord Userplugin)
 
-1. Clone or download [Vencord](https://github.com/Vendicated/Vencord).
-2. Copy unreadServerTooltip.tsx into src/plugins/unreadServerTooltip.tsx
-3. Build Vencord with `pnpm build`.
-4. Enable **UnreadServerTooltip** in Vencord's **Plugins** settings.
+Because this is a third-party userplugin, you will need a local [Vencord](https://docs.vencord.dev/installing/custom-plugins/) source build:
+
+1. **Clone Vencord** (if you haven't already):
+   ```sh
+   git clone https://github.com/Vendicated/Vencord.git
+   cd Vencord
+   pnpm install
+   ```
+
+2. **Add this plugin to `src/userplugins/`:**
+   ```sh
+   git clone https://github.com/Drravager/vencord-unread-server-tooltip.git src/userplugins/UnreadServerTooltip
+   ```
+
+3. **Build and inject Vencord:**
+   ```sh
+   pnpm build
+   pnpm inject
+   ```
+
+4. **Enable the plugin:**
+   Restart Discord, open **User Settings → Vencord → Plugins**, and enable **UnreadServerTooltip**.
+
+## Updating
+
+To update the plugin later, pull the latest changes inside `src/userplugins/UnreadServerTooltip` and rebuild:
+
+```sh
+cd src/userplugins/UnreadServerTooltip
+git pull
+cd ../../..
+pnpm build
+```
