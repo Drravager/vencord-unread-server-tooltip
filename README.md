@@ -15,6 +15,6 @@ A Vencord plugin that restores Discord's classic guild hover tooltip behavior by
 ## Installation
 
 1. Clone or download [Vencord](https://github.com/Vendicated/Vencord).
-2. Copy `index.tsx` into `src/userplugins/unreadServerTooltip/index.tsx` (or `src/plugins/unreadServerTooltip/index.tsx`).
+2. Copy unreadServerTooltip.tsx into src/plugins/unreadServerTooltip.tsx
 3. Build Vencord with `pnpm build`.
 4. Enable **UnreadServerTooltip** in Vencord's **Plugins** settings.
